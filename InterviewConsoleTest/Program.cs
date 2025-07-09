@@ -1,4 +1,3 @@
-using InterviewConsoleTest;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -9,14 +8,17 @@ class Program
     {
         Console.WriteLine("Starting application...");
 
-        //Implement three classes, all must implement ILogger interface:
-        //1. a FileLogger, which logs a message to a file
-        //2. a ConsoleLogger, which logs a message to the consoler
-        //3. a CompositeLogger, which accepts a number of ILogger and uses all of them
+        var fileLogger = new FileLogger("log.txt");
+        var consoleLogger = new ConsoleLogger();
+        var compositeLogger = new CompositeLogger(new List<ILogger> { fileLogger, consoleLogger });
 
-        //Instantiate a CompositeLogger, which will use a FileLogger and a CompositeLogger
+        var result = await compositeLogger.LogAsync("Hello, this is a test log message!");
 
-        //LogResult for CompositeLogger is Successful if ALL loggers are successful. ErrorMessage is the concatenation of each ErrorMessage of each logger (if any)
+        Console.WriteLine($"Log Success: {result.Success}");
+        if (!string.IsNullOrEmpty(result.ErrorMessage))
+        {
+            Console.WriteLine($"Errors: {result.ErrorMessage}");
+        }
 
         Console.WriteLine("Application finished.");
     }

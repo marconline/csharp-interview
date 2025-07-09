@@ -1,0 +1,2 @@
+2025-07-09 17:36:05Z Hello, this is a test log message!
+2025-07-09 17:42:02Z Hello, this is a test log message!
